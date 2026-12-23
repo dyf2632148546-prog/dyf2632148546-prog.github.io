@@ -74,6 +74,15 @@
       filter: grayscale(0) contrast(1.05);
       transform: scale(1.012);
     }
+
+    /* 横图跨两列完整显示 */
+    .gallery img.wide {
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: #000;
+      grid-column: span 2;
+    }
+
     .gallery.nine { grid-template-columns: repeat(3, 1fr); }
     .gallery.five { grid-template-columns: repeat(3, 1fr); }
     .gallery.four { grid-template-columns: repeat(2, 1fr); }
@@ -131,6 +140,7 @@
       .info-grid { grid-template-columns: 1fr; }
       .gallery.nine, .gallery.five, .gallery.four { grid-template-columns: 1fr 1fr; }
       .gallery { gap: 10px; }
+      .gallery img.wide { grid-column: span 2; aspect-ratio: 4 / 3; }
       .series { padding: 80px 16px 70px; gap: 70px; }
       header { padding: 14px 16px; }
       header nav { gap: 14px; font-size: 10px; }
@@ -170,7 +180,7 @@
       </div>
     </div>
 
-    <!-- 2. 海边/夜景 5张 -->
+    <!-- 2. 海边/夜景 5张（第5张为横图，已加 wide 跨两列） -->
     <div class="series-group">
       <div class="series-head">
         <div class="tag">002 / SEA · NIGHT</div>
@@ -181,7 +191,7 @@
         <img src="images/night-02.jpg" alt="" />
         <img src="images/night-03.jpg" alt="" />
         <img src="images/night-04.jpg" alt="" />
-        <img src="images/night-05.jpg" alt="" />
+        <img class="wide" src="images/night-05.jpg" alt="" />
       </div>
     </div>
 
