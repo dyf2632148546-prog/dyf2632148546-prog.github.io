@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>邓宇飞 — 作品与生活</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #0a0a0a;
+      color: #f5f5f5;
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 24px;
+      z-index: 100;
+      background: rgba(10,10,10,0.72);
+      backdrop-filter: blur(10px);
+    }
+    header .logo { font-weight: 900; letter-spacing: 1.5px; font-size: 14px; }
+    header nav { display: flex; gap: 20px; font-size: 11px; letter-spacing: 1.4px; }
+    header nav a:hover { color: #e0552d; }
+
+    .series {
+      padding: 100px 24px 90px;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 100px;
+    }
+    .series-group {
+      display: grid;
+      gap: 24px;
+    }
+    .series-head {
+      border-bottom: 1px solid #1e1e1e;
+      padding-bottom: 14px;
+    }
+    .series-head .tag {
+      color: #e0552d;
+      font-size: 11px;
+      letter-spacing: 1.6px;
+    }
+    .series-head h2 {
+      font-size: clamp(38px, 7vw, 84px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+      margin-top: 8px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      background: #161616;
+      filter: grayscale(0.08) contrast(1.02);
+      transition: filter 0.45s ease, transform 0.45s ease;
+    }
+    .gallery img:hover {
+      filter: grayscale(0) contrast(1.05);
+      transform: scale(1.012);
+    }
+    .gallery.nine { grid-template-columns: repeat(3, 1fr); }
+    .gallery.five { grid-template-columns: repeat(3, 1fr); }
+    .gallery.four { grid-template-columns: repeat(2, 1fr); }
+
+    .section {
+      padding: 86px 24px 110px;
+      border-top: 1px solid #1e1e1e;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .section h3 {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: #e0552d;
+      margin-bottom: 34px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .info-card {
+      border: 1px solid #222;
+      background: #101010;
+      padding: 24px 20px;
+    }
+    .info-card h4 {
+      font-size: 12px;
+      letter-spacing: 1.8px;
+      color: #e0552d;
+      margin-bottom: 18px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chips span {
+      border: 1px solid #303030;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: #ccc;
+    }
+    .music-list {
+      display: grid;
+      gap: 12px;
+      color: #bbb;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .music-list div {
+      border-bottom: 1px solid #1c1c1c;
+      padding-bottom: 10px;
+    }
+    .music-list small { color: #777; }
+
+    @media (max-width: 768px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .gallery.nine, .gallery.five, .gallery.four { grid-template-columns: 1fr 1fr; }
+      .gallery { gap: 10px; }
+      .series { padding: 80px 16px 70px; gap: 70px; }
+      header { padding: 14px 16px; }
+      header nav { gap: 14px; font-size: 10px; }
+      .section { padding: 68px 16px 80px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo"><a href="index.html">DENG YUFEI ©26</a></div>
+    <nav>
+      <a href="index.html">HOME</a>
+      <a href="#work">WORK</a>
+      <a href="#life">LIFE</a>
+    </nav>
+  </header>
+
+  <section class="series" id="work">
+
+    <!-- 1. 街头 9张 -->
+    <div class="series-group">
+      <div class="series-head">
+        <div class="tag">001 / STREET</div>
+        <h2>街头</h2>
+      </div>
+      <div class="gallery nine">
+        <img src="images/street-01.jpg" alt="" />
+        <img src="images/street-02.jpg" alt="" />
+        <img src="images/street-03.jpg" alt="" />
+        <img src="images/street-04.jpg" alt="" />
+        <img src="images/street-05.jpg" alt="" />
+        <img src="images/street-06.jpg" alt="" />
+        <img src="images/street-07.jpg" alt="" />
+        <img src="images/street-08.jpg" alt="" />
+        <img src="images/street-09.jpg" alt="" />
+      </div>
+    </div>
+
+    <!-- 2. 海边/夜景 5张 -->
+    <div class="series-group">
+      <div class="series-head">
+        <div class="tag">002 / SEA · NIGHT</div>
+        <h2>海边/夜景</h2>
+      </div>
+      <div class="gallery five">
+        <img src="images/night-01.jpg" alt="" />
+        <img src="images/night-02.jpg" alt="" />
+        <img src="images/night-03.jpg" alt="" />
+        <img src="images/night-04.jpg" alt="" />
+        <img src="images/night-05.jpg" alt="" />
+      </div>
+    </div>
+
+    <!-- 3. 酷飒风 4张 -->
+    <div class="series-group">
+      <div class="series-head">
+        <div class="tag">003 / COOL STYLE</div>
+        <h2>酷飒风</h2>
+      </div>
+      <div class="gallery four">
+        <img src="images/cool-01.jpg" alt="" />
+        <img src="images/cool-02.jpg" alt="" />
+        <img src="images/cool-03.jpg" alt="" />
+        <img src="images/cool-04.jpg" alt="" />
+      </div>
+    </div>
+
+    <!-- 4. 花房 4张 -->
+    <div class="series-group">
+      <div class="series-head">
+        <div class="tag">004 / FLOWER HOUSE</div>
+        <h2>花房</h2>
+      </div>
+      <div class="gallery four">
+        <img src="images/flower-01.jpg" alt="" />
+        <img src="images/flower-02.jpg" alt="" />
+        <img src="images/flower-03.jpg" alt="" />
+        <img src="images/flower-04.jpg" alt="" />
+      </div>
+    </div>
+
+  </section>
+
+  <section class="section" id="life">
+    <h3>LIFE / 生活档案</h3>
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>INTERESTS / 兴趣爱好</h4>
+        <div class="chips">
+          <span>摄影</span>
+          <span>城市街拍</span>
+          <span>胶片质感</span>
+          <span>音乐</span>
+          <span>旅行</span>
+          <span>咖啡</span>
+          <span>电影</span>
+          <span>生活方式</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h4>CITIES / 去过的城市</h4>
+        <div class="chips">
+          <span>深圳</span>
+          <span>广州</span>
+          <span>香港</span>
+          <span>长沙</span>
+          <span>东莞</span>
+          <span>厦门</span>
+          <span>上海</span>
+          <span>成都</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h4>MUSIC / 喜欢的音乐</h4>
+        <div class="music-list">
+          <div>City Pop / 复古电子<br><small>夜晚街头、慢门拍摄时常听</small></div>
+          <div>华语独立 / 民谣<br><small>安静、有画面感的旋律</small></div>
+          <div>Lo-Fi / Chill<br><small>适合修图和日常放松</small></div>
+          <div>电影原声<br><small>给画面寻找情绪参考</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
