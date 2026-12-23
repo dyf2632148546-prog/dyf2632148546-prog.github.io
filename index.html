@@ -102,11 +102,84 @@
       color: #e0552d;
     }
 
+    /* 迷你黑胶音乐播放器 */
+    .mini-player {
+      position: absolute;
+      top: 82px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(16,16,16,0.75);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 8px 12px 8px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      user-select: none;
+    }
+    .vinyl-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, #e0552d 0 18%, #111 19% 34%, #222 35% 60%, #111 61% 100%);
+      box-shadow: 0 0 12px rgba(0,0,0,0.6);
+      flex-shrink: 0;
+      cursor: pointer;
+      border: none;
+    }
+    .mini-player.playing .vinyl-btn {
+      animation: spin 4s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .mini-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+      cursor: pointer;
+      min-width: 110px;
+    }
+    .mini-title {
+      font-size: 11px;
+      color: #f0f0f0;
+      letter-spacing: 0.5px;
+    }
+    .mini-status {
+      font-size: 9px;
+      color: #888;
+      letter-spacing: 1px;
+    }
+    .mini-nav {
+      display: flex;
+      gap: 4px;
+      margin-left: 2px;
+    }
+    .mini-nav button {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.04);
+      color: #ccc;
+      font-size: 10px;
+      cursor: pointer;
+    }
+    .mini-nav button:hover {
+      border-color: #e0552d;
+      color: #e0552d;
+    }
+
     @media (max-width: 768px) {
       header { padding: 14px 16px; }
       header nav { gap: 14px; font-size: 10px; }
       .hero-sub { bottom: 84px; font-size: 10px; letter-spacing: 1.3px; }
       .enter-btn { bottom: 34px; font-size: 10px; padding: 9px 20px; }
+      .mini-player { top: 74px; }
     }
   </style>
 </head>
@@ -125,12 +198,97 @@
     <div class="hero-outline">VISION</div>
     <div class="hero-photo"></div>
     <div class="hero-title">VISION</div>
+
+    <div class="mini-player" id="miniPlayer">
+      <button class="vinyl-btn" id="vinylBtn" aria-label="播放或暂停"></button>
+      <div class="mini-info" id="miniInfo">
+        <div class="mini-title" id="miniTitle">轻触唱片播放音乐</div>
+        <div class="mini-status" id="miniStatus">PLAY MUSIC</div>
+      </div>
+      <div class="mini-nav">
+        <button id="prevBtn" aria-label="上一首">⏮</button>
+        <button id="nextBtn" aria-label="下一首">⏭</button>
+      </div>
+    </div>
+
     <div class="hero-sub">
       邓宇飞 · 摄影 / 生活记录<br>
       Shenzhen · 6Y Experience
     </div>
     <a class="enter-btn" href="works.html">ENTER PORTFOLIO</a>
+
+    <audio id="bgm" preload="auto"></audio>
   </section>
+
+  <script>
+    const songs = [
+      { title: "我们别时和见时不同", src: "music/song1.mp3" },
+      { title: "Gentleman", src: "music/song2.mp3" }
+    ];
+
+    let index = 0;
+    const audio = document.getElementById('bgm');
+    const player = document.getElementById('miniPlayer');
+    const status = document.getElementById('miniStatus');
+    const title = document.getElementById('miniTitle');
+    const vinylBtn = document.getElementById('vinylBtn');
+    const miniInfo = document.getElementById('miniInfo');
+
+    function loadSong(i) {
+      const s = songs[i];
+      audio.src = s.src;
+      title.textContent = s.title;
+    }
+
+    function playCurrent() {
+      audio.play().catch(() => {
+        status.textContent = '点击唱片播放';
+        player.classList.remove('playing');
+      });
+    }
+
+    function togglePlay() {
+      if (audio.paused) {
+        playCurrent();
+      } else {
+        audio.pause();
+      }
+    }
+
+    vinylBtn.addEventListener('click', togglePlay);
+    miniInfo.addEventListener('click', togglePlay);
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      index = (index - 1 + songs.length) % songs.length;
+      loadSong(index);
+      playCurrent();
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      index = (index + 1) % songs.length;
+      loadSong(index);
+      playCurrent();
+    });
+
+    audio.addEventListener('play', () => {
+      player.classList.add('playing');
+      status.textContent = 'NOW PLAYING';
+    });
+    audio.addEventListener('pause', () => {
+      player.classList.remove('playing');
+      status.textContent = 'PAUSED';
+    });
+    audio.addEventListener('ended', () => {
+      index = (index + 1) % songs.length;
+      loadSong(index);
+      playCurrent();
+    });
+
+    loadSong(0);
+    audio.play().catch(() => {
+      status.textContent = '点击唱片播放';
+    });
+  </script>
 
 </body>
 </html>
